@@ -9,10 +9,22 @@ import Foundation
 import SwiftData
 
 @Model
-final class Item {
+final class ContentItem {
+    var id: UUID
+    var title: String
+    var content: String
     var timestamp: Date
+    var summary: String?
+    var sentiment: String?
+    var aiAnalysisDate: Date?
     
-    init(timestamp: Date) {
+    init(title: String, content: String, timestamp: Date = Date()) {
+        self.id = UUID()
+        self.title = title
+        self.content = content
         self.timestamp = timestamp
+        self.summary = nil
+        self.sentiment = nil
+        self.aiAnalysisDate = nil
     }
 }
